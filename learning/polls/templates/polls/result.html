@@ -1,0 +1,31 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Results: {{ question.question }}</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <h1>{{ question.question }}</h1>
+
+    {% if question.choice_set.all %}
+        <ul>
+            {% for choice in question.choice_set.all %}
+                <li>
+                    {{ choice.choice_text }} — {{ choice.vote }} vote{{ choice.vote|pluralize }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No choices available for this question.</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'polls:detail' question.id %}">Vote again?</a>
+        |
+        <a href="{% url 'polls:polls_index' %}">Back to Polls</a>
+    </p>
+</body>
+</html>
